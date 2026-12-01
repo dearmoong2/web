@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       return;
     }
     //화면 위에서 42% 내려온 지점을 현재 섹션 판단 기준으로 씀
-    const checkPoint = window.innerHeight * 0.24;
+    const checkPoint = window.innerHeight * 0.42;
     //아직 못 찾았을 때 기본 active는 hero로 둠
     let activeHref = '#hero';
     //가장 가까운 섹션을 찾기 위해 큰 숫자로 시작함
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //현재 링크의 href가 켜야 할 섹션 href와 같은 지 비교
       const isSameLink = link.getAttribute('href') === href;
       //같은 링크면 active를 켜고 아니면 끔
-      link.classList.toggle('.is_active', isSameLink);
+      link.classList.toggle('is_active', isSameLink);
     })
   }
   setActiveByHref('#hero');
@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
   //카드 안 쪽 레이어를 마우스 위치에 맞춰 살짝 기울임
   //rotateX, rotateY 값만 바꿈
-  document.querySelectorAll('.tit_layer').forEach((card) => {
+  document.querySelectorAll('.tit_card').forEach((card) => {
     const layer = card.querySelector('.tit_layer');
     //레이어가 없으면 이 카드는 건너뜀
     if (!layer) return;
@@ -316,6 +316,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //카드 안에서 마우스가 가로로 몇퍼센트 위치인지 계산
       const px = (e.clientX - rect.left) / rect.width;
       const py = (e.clientY - rect.top) / rect.height;
+      console.log(px, py);
       //위 아래 위치를 rotateX, rotateY 각도로 바꿈
       const rx = (px - 0.5) * -15;
       const ry = (py - 0.5) * 22;
